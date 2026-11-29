@@ -1,0 +1,93 @@
+================================================================================
+  MONEYFLOW 2027 - QUẢN LÝ CHI TIÊU & QUỸ TIẾT KIỆM (50/30/20)
+  HƯỚNG DẪN CÀI ĐẶT, CHẠY THỬ VÀ TÙY BIẾN CHO NGƯỜI MUA
+================================================================================
+
+Chào bạn! Cảm ơn bạn đã sở hữu mã nguồn MoneyFlow 2027.
+Đây là ứng dụng web quản lý tài chính cá nhân hiện đại chuẩn Mobile-First,
+giao diện Dark Mode sang trọng, siêu nhẹ, mượt mà và cực kỳ dễ thao tác bằng một tay.
+
+Dưới đây là hướng dẫn chi tiết từ A-Z bằng tiếng Việt mộc mạc, dễ hiểu nhất
+để bạn có thể cài đặt trên máy tính, chạy thử hoặc chỉnh sửa tùy ý.
+
+
+--------------------------------------------------------------------------------
+1. YÊU CẦU MÁY TÍNH TRƯỚC KHI CHẠY
+--------------------------------------------------------------------------------
+- Máy tính của bạn cần cài sẵn NodeJS (phiên bản 18 hoặc 20 trở lên).
+  Nếu chưa có, bạn vào trang chủ: https://nodejs.org để tải bản LTS về cài đặt (chỉ cần bấm Next liên tục).
+
+
+--------------------------------------------------------------------------------
+2. CÁCH KHỞI CHẠY DỰ ÁN TRÊN MÁY TÍNH (LOCALHOST)
+--------------------------------------------------------------------------------
+Bước 1: Giải nén file mã nguồn "MoneyFlow2027_SourceCode.zip" vào một thư mục trên máy tính.
+Bước 2: Mở terminal (CMD hoặc PowerShell trên Windows, hoặc Terminal trên Mac/Linux).
+Bước 3: Trỏ vào thư mục vừa giải nén bằng lệnh:
+        cd MoneyFlow2027
+Bước 4: Cài đặt các gói thư viện cần thiết:
+        npm install
+Bước 5: Khởi động máy chủ thử nghiệm:
+        npm run dev
+Bước 6: Mở trình duyệt web (Chrome, Cốc Cốc, Safari...) và gõ địa chỉ:
+        http://localhost:5173
+        (Bấm phím F12 chọn chế độ xem điện thoại Mobile để có trải nghiệm đẹp nhất!)
+
+
+--------------------------------------------------------------------------------
+3. CÁCH ĐÓNG GÓI BUILD VÀ DEPLOY LÊN HOSTING (VERCEL, NETLIFY...)
+--------------------------------------------------------------------------------
+- Khi muốn đưa website lên mạng internet cho người khác dùng hoặc gắn tên miền riêng:
+  Chạy lệnh:
+        npm run build
+- Sau khi chạy xong, thư mục "dist" sẽ được tạo ra chứa toàn bộ mã nguồn tĩnh tối ưu.
+- Bạn có thể kéo thả thư mục này lên Vercel.com, Netlify.com hoặc GitHub Pages là trang web chạy ngay lập tức, không tốn tiền thuê hosting máy chủ.
+
+
+--------------------------------------------------------------------------------
+4. CẤU TRÚC THƯ MỤC CHÍNH (ĐỂ TIỆN CHỈNH SỬA)
+--------------------------------------------------------------------------------
+MoneyFlow2027/
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx           -> Thanh tiêu đề, logo, bộ chọn tháng
+│   │   ├── DashboardView.tsx    -> Màn hình Tổng quan, Hero card, 3 Hũ Tiền 50/30/20
+│   │   ├── QuickAddModal.tsx    -> Form nhập nhanh Thu/Chi trong 5 giây, phím tắt +k
+│   │   ├── TransactionsView.tsx -> Sổ chi tiêu, bộ lọc, tìm kiếm, nút xuất Excel
+│   │   ├── GoalsView.tsx        -> Màn hình theo dõi Mục Tiêu Để Dành 2027
+│   │   ├── SettingsView.tsx     -> Sao lưu, xuất file CSV/Excel, nạp dữ liệu mẫu
+│   │   └── BottomNav.tsx        -> Thanh điều hướng dưới đáy + Nút tròn Ghi Chép
+│   ├── data/
+│   │   ├── categories.ts        -> Danh sách icon, danh mục thu chi (Ăn uống, Tiền nhà...)
+│   │   └── sampleData.ts        -> Dữ liệu mẫu ban đầu để demo nhảy số
+│   ├── types/
+│   │   └── finance.ts           -> Khai báo kiểu dữ liệu tài chính
+│   ├── utils/
+│   │   ├── calculator.ts        -> Thuật toán phân bổ 3 hũ 50/30/20, tính hạn mức, cảnh báo đỏ
+│   │   └── formatters.ts        -> Định dạng tiền VNĐ (15.000.000 đ) & xuất file CSV tiếng Việt
+│   ├── App.tsx                  -> Component chính kết nối toàn bộ dữ liệu & localStorage
+│   ├── main.tsx                 -> Điểm khởi động ứng dụng React
+│   └── index.css                -> Định dạng CSS, màu nền Dark Mode và thanh cuộn mượt
+├── index.html                   -> File HTML gốc, chứa tiêu đề trang và icon
+├── package.json                 -> Danh sách thư viện sử dụng (React, Tailwind v4, Lucide)
+└── vite.config.ts               -> Cấu hình bộ đóng gói Vite siêu tốc
+
+
+--------------------------------------------------------------------------------
+5. CÁC ĐIỂM CÓ THỂ TÙY BIẾN NHANH
+--------------------------------------------------------------------------------
+- Muốn đổi tên App hoặc năm:
+  Mở file "index.html" và "src/components/Header.tsx" để sửa chữ "MoneyFlow 2027" thành tên thương hiệu của bạn.
+- Muốn thêm bớt danh mục chi tiêu / icon:
+  Mở file "src/data/categories.ts", bạn có thể tự do thêm emoji hoặc danh mục mới tùy thích.
+- Muốn điều chỉnh tỷ lệ 3 hũ tiền (ví dụ chuyển thành 6 hũ hoặc 60/20/20):
+  Mở file "src/utils/calculator.ts" và điều chỉnh hệ số nhân ở các biến necessityBudget, personalBudget, savingsBudget.
+
+
+--------------------------------------------------------------------------------
+6. BẢN QUYỀN & HỖ TRỢ
+--------------------------------------------------------------------------------
+- Toàn bộ mã nguồn sạch 100%, không dính mã độc hay phụ thuộc phức tạp.
+- Dữ liệu lưu hoàn toàn trên LocalStorage thiết bị của người dùng, bảo mật tuyệt đối, không lo lộ lọt số dư hay thu nhập cá nhân.
+- Chúc bạn quản lý tài chính thành công và đạt trọn vẹn các mục tiêu để dành năm 2027!
+================================================================================
