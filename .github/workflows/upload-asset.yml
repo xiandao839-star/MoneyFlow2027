@@ -1,0 +1,28 @@
+name: Upload Release Asset
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create Clean Source Zip
+        run: |
+          zip -r MoneyFlow2027_SourceCode.zip . -x "node_modules/*" "dist/*" ".git/*" ".github/*"
+          ls -lh MoneyFlow2027_SourceCode.zip
+
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0 MoneyFlow2027_SourceCode.zip --clobber
